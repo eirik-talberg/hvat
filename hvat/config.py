@@ -1,6 +1,7 @@
 import yaml
 
 from hvat.errors import ConfigError
+from hvat.hcp_vault_secrets.config import validate_config as validate_hcp_vault_secrets
 
 
 def read_config(path: str) -> dict:
@@ -36,3 +37,6 @@ def validate_init_config(config: dict):
 
     if destination["type"] == "stdout":
         return
+
+    if destination["type"] == "hcp_vault_secrets":
+        validate_hcp_vault_secrets(destination)

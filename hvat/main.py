@@ -22,6 +22,7 @@ def init(ctx):
     config = ctx.obj["config"]
 
     client = Client(config["vault_url"])
+    print(client)
     init_and_push(client, config)
 
 

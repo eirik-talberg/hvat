@@ -7,10 +7,10 @@ from hvat.errors import ConfigError
 
 class TestReadConfig:
     def test_read_config(self):
-        with open("tests/config_stdout.yaml") as file:
+        with open("config_stdout.yaml") as file:
             expected = yaml.safe_load(file)
 
-        result = read_config("tests/config_stdout.yaml")
+        result = read_config("config_stdout.yaml")
 
         assert result == expected
 

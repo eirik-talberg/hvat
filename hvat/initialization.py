@@ -1,13 +1,15 @@
+from hvac import Client
+
 from hvat.stdout import print_initialization_result
 from .errors import InvalidStateError
-from hvac import Client
+from .hcp_vault_secrets.secrets import upload_to_hcp_vault_secrets
 
 DEFAULT_SHARES = 3
 DEFAULT_THRESHOLD = 2
 
 
 def initialize_vault(
-    client: Client, shares: int = DEFAULT_SHARES, threshold: int = DEFAULT_THRESHOLD
+        client: Client, shares: int = DEFAULT_SHARES, threshold: int = DEFAULT_THRESHOLD
 ) -> dict[str, type[str | dict[str, str]]]:
     if client.sys.is_initialized():
         raise InvalidStateError("Vault is already initialized")
@@ -36,8 +38,11 @@ def init_and_push(client: Client, config: dict):
         )
         return
 
-    destinations = {"stdout": print_initialization_result}
+    destinations = {
+        "stdout": print_initialization_result,
+        "hcp_vault_secrets": upload_to_hcp_vault_secrets
+    }
 
     dest = init_config["destination"]["type"]
 
-    destinations[dest](config, vault_result)
+    destinations[dest](init_config["destination"].get("config", None), vault_result)

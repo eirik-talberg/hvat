@@ -1,5 +1,6 @@
 vault_url: "http://localhost:8200"
-init:  
+init:
   auto_unseal: false
   destination:
     type: stdout
+    config:
